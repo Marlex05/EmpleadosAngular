@@ -1,0 +1,85 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header text-center">
+          <h3>Registro</h3>
+        </div>
+
+        <div class="card-body">
+          <form (submit)="agregar($event)">
+            <div class="mb-3">
+              <label class="form-label">Número de Empleado</label>
+              <input
+                type="number"
+                class="form-control"
+                name="numEmpleado"
+                [(ngModel)]="nuevo.numEmpleado"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="nombre" [(ngModel)]="nuevo.nombre" />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Correo</label>
+              <input type="email" class="form-control" name="correo" [(ngModel)]="nuevo.correo" />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Teléfono</label>
+              <input
+                type="tel"
+                class="form-control"
+                name="telefono"
+                [(ngModel)]="nuevo.telefono"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Fecha de Nacimiento</label>
+              <input
+                type="date"
+                class="form-control"
+                name="fechaNac"
+                [(ngModel)]="nuevo.fechaNac"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label d-block">Sexo</label>
+
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="sexo"
+                  value="Masculino"
+                  [(ngModel)]="nuevo.sexo"
+                />
+
+                <label class="form-check-label"> Masculino </label>
+              </div>
+
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="sexo"
+                  value="Femenino"
+                  [(ngModel)]="nuevo.sexo"
+                />
+
+                <label class="form-check-label"> Femenino </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Agregar Empleado</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

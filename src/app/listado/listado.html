@@ -1,0 +1,37 @@
+<div class="container mt-4 text-center">
+
+  <div class="d-flex justify-content-center">
+    <table class="table table-striped w-auto">
+      <thead>
+        @if (!empleados || empleados.length <=0) {
+          <h3>Sin Datos</h3>
+        }
+        <tr>
+          <th scope="col">Num. Empleado</th>
+          <th scope="col">Nombre</th>
+          <th scope="col">Correo</th>
+          <th scope="col">Teléfono</th>
+          <th scope="col">Fecha Nacimiento</th>
+          <th scope="col">Sexo</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (empleado of empleados; track empleado) {
+          <tr>
+            <td>{{ empleado.numEmpleado }}</td>
+            <td>{{ empleado.nombre }}</td>
+            <td>{{ empleado.correo }}</td>
+            <td>{{ empleado.telefono }}</td>
+            <td>{{ empleado.fechaNac | date:'dd/mm/yy'}}</td>
+            <td>{{ empleado.sexo }}</td>
+            <td>
+              <button class="btn btn-danger" (click)="eliminar(empleado.numEmpleado)" >Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
